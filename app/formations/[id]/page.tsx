@@ -1,7 +1,7 @@
-import { formations } from "../data";
-
+import { getFormations } from "@/services/formation";
 export default async function FormationPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
+  const formations = await getFormations();
   const formation = formations.find((formation) => formation.id === parseInt(id));
   if (!formation) {
     return <div className="flex items-center justify-center">Formation non trouvée</div>;

@@ -1,12 +1,8 @@
 import Link from "next/link";
-import { formations } from "./data";
+import { getFormations } from "@/services/formation";
 
-
-export default function FormationsLayout({
-  children,
-}: {
-  children: React.ReactNode;
-}) {
+export default async function FormationsLayout({ children }: { children: React.ReactNode }) {
+  const formations = await getFormations();
   return (
     <div className="flex flex-col w-full">
       <nav>
@@ -16,9 +12,7 @@ export default function FormationsLayout({
           </Link>
         ))}
       </nav>
-      <div className="flex-1">
-      {children}
-    </div>
+      <div className="flex-1">{children}</div>
     </div>
   );
 }
