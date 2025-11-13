@@ -1,6 +1,7 @@
 "use client";
 import Link from "next/link";
 import { useEffect, useState } from "react";
+import api from "../../../services/api";
 
 type Formation = {
   id: number;
@@ -12,7 +13,7 @@ export default function FormationFrontByAPI() {
   const [formations, setFormations] = useState<Formation[]>([]);
   useEffect(() => {
     async function grapFormations() {
-      const response = await fetch("/api/formations");
+      const response = await api.request("/api/formations");
       const data = await response.json();
       setFormations(data);
     }
