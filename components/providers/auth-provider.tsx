@@ -1,7 +1,7 @@
 "use client";
 
 import { createContext, useEffect, useState } from "react";
-import { auth } from "@services/firebase";
+import { auth } from "@services/firebase-client";
 import {
   createUserWithEmailAndPassword,
   getIdToken,

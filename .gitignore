@@ -32,6 +32,8 @@ yarn-error.log*
 
 # env files (can opt-in for committing if needed)
 .env*
+services/firebase-client-config.json
+services/next-app-cours-930fa93f37ed.json
 
 # vercel
 .vercel
